@@ -632,6 +632,16 @@ html[dir="rtl"] .switch input:checked + .slider::before{transform:translateX(-20
 .ads-debug .ad-b{min-height:250px}
 
 /* ---------- tabbar ---------- */
+/* ---------- footer (privacy) ---------- */
+.app-footer{padding:2px 16px 10px;text-align:center}
+.app-footer a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  font-size:12px;color:var(--muted);text-decoration:none;border-radius:12px;
+  transition:color .2s var(--ease),background .2s var(--ease);
+}
+.app-footer a:hover,.app-footer a:focus-visible{color:var(--green);background:var(--surface-2)}
+html[data-theme="dark"] .app-footer a:hover,html[data-theme="dark"] .app-footer a:focus-visible{color:var(--gold-2)}
+
 .tabbar{
   position:fixed;inset-inline:0;bottom:0;z-index:40;
   display:flex;justify-content:space-around;align-items:stretch;

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سياسة الخصوصية — سكينة</title>
+<meta name="description" content="سياسة خصوصية تطبيق سكينة: مفيش حسابات ولا بيانات شخصية بتتجمع، وكل حاجة بتتسجل بتفضل على جهازك.">
+<meta name="theme-color" content="#0f2f27">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/cairo-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/cairo-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/amiri-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+
+:root{
+  --bg:#f6f3ea;--surface:#fffdf8;--ink:#22322b;--ink-soft:#3c4f45;--muted:#7f8d84;
+  --green:#0f2f27;--green-2:#1b4a3b;--gold:#c2a05a;--gold-2:#dcc48c;--gold-soft:#efe3c6;
+  --line:#e7e0d1;--shadow:0 12px 30px -12px rgba(18,44,35,.18);--radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.top{
+  background:linear-gradient(160deg,var(--green) 0%,var(--green-2) 100%);
+  color:#f3efe2;padding:calc(18px + env(safe-area-inset-top,0px)) 0 22px;
+  border-radius:0 0 24px 24px;position:relative;overflow:hidden;
+}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+.back{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:#c9d6cd;text-decoration:none;font-size:13px;
+}
+.back:hover{color:var(--gold-2)}
+h1{margin:2px 0 0;font-size:23px;font-weight:700;line-height:1.4}
+.lead{margin:8px 0 0;font-size:13.5px;color:#dfe7e0}
+.updated{margin:6px 0 0;font-size:12px;color:#a9bdb1}
+
+main{padding-top:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 16px;margin-bottom:14px;
+}
+h2{margin:0 0 8px;font-size:16.5px;font-weight:700;color:var(--green);line-height:1.5}
+p{margin:0 0 8px;font-size:14.5px;color:var(--ink-soft)}
+p:last-child{margin-bottom:0}
+ul{margin:6px 0 0;padding:0;list-style:none}
+li{position:relative;padding-inline-start:16px;margin-bottom:6px;font-size:14.5px;color:var(--ink-soft)}
+li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;
+  width:6px;height:6px;border-radius:50%;background:var(--gold)}
+li:last-child{margin-bottom:0}
+a.inline{color:var(--green-2);text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] a.inline{color:var(--gold-2)}
+.note{
+  background:var(--gold-soft);border:1px solid #e3d5b4;border-radius:14px;
+  padding:12px 14px;font-size:13.5px;color:#4a4023;
+}
+footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--green-2);
+  text-decoration:none;font-weight:600;padding:0 8px}
+html[data-theme="dark"] footer a{color:var(--gold-2)}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1a15;--surface:#12271f;--ink:#f0ecdf;--ink-soft:#d8d3c5;--muted:#9aa9a0;
+    --green:#e3c884;--green-2:#1e4a3a;--gold:#d8b874;--gold-2:#e8d29c;--gold-soft:#3a3222;
+    --line:#22392f;--shadow:0 14px 34px -14px rgba(0,0,0,.55);
+  }
+  .top{background:linear-gradient(160deg,#0b241c 0%,#123a2e 100%);color:#f3efe2}
+  .lead{color:#cfdcd3}.updated{color:#a9bdb1}
+  .card h2{color:var(--gold-2)}
+  .note{background:#2a2418;border-color:#4a3f28;color:#e6dcc2}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="./index.html"><span aria-hidden="true">›</span> رجوع للتطبيق</a>
+    <h1>سياسة الخصوصية — سكينة</h1>
+    <p class="lead">باختصار: مفيش حسابات، ومفيش بيانات شخصية بتتجمع عندنا. كل حاجة بتتسجل بتفضل على جهازك.</p>
+    <p class="updated">آخر تحديث: ديسمبر 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>المبدأ</h2>
+    <p>التطبيق مش بيسألك على اسمك ولا رقمك ولا إيميلك، ومفيش تسجيل ولا حساب، ومفيش سيرفر بنستقبل عليه بياناتك. بتفتح التطبيق وتقرأ وتسبّح.</p>
+  </section>
+
+  <section class="card">
+    <h2>إيه اللي بيتسجل على جهازك</h2>
+    <p>كل اللي التطبيق بيحفظه بيتخزن في متصفح جهازك نفسه، تحت مفتاح واحد اسمه <bdi>sakinah.v1</bdi>، ومبيتبعتش لأي مكان:</p>
+    <ul>
+      <li>تقدّمك اليومي: أنهي أذكار خلصتها النهاردة.</li>
+      <li>المسبحة: الذكر الحالي، والهدف، وعدد كل ذكر، وإجمالي اليوم.</li>
+      <li>المفضلة: الآيات والأذكار اللي حطيتها في المفضلة.</li>
+      <li>تذكير الصلاة على النبي: إنه شغال وكل كام دقيقة.</li>
+      <li>سجل آخر 30 يوم: نسبة إنجاز كل يوم.</li>
+    </ul>
+    <p style="margin-top:8px">لو مسحت بيانات الموقع من المتصفح، أو شلت التطبيق من الشاشة الرئيسية، البيانات دي بتروح معاهم.</p>
+  </section>
+
+  <section class="card">
+    <h2>إيه اللي مش بنعمله</h2>
+    <ul>
+      <li>مفيش حساب مستخدم ولا تسجيل دخول.</li>
+      <li>مفيش كوكيز بتاعتنا.</li>
+      <li>مفيش تحليلات ولا أدوات تتبع زي Google Analytics.</li>
+      <li>مفيش أي حاجة من اللي بتكتبها أو بتعملها بتتبعت لسيرفر.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>الملفات المؤقتة (الكاش)</h2>
+    <p>عشان التطبيق يفتح من غير إنترنت، المتصفح بيخزّن نسخة من ملفات التطبيق نفسه (الصفحة، والخطوط، والأيقونات) على جهازك. دي ملفات التطبيق، مفيش فيها أي حاجة عنك.</p>
+  </section>
+
+  <section class="card">
+    <h2>سجلات الاستضافة</h2>
+    <p>الموقع مستضاف على GitHub Pages، ومزود الاستضافة ممكن يسجل عنوان IP ووقت الزيارة بشكل مؤقت لأسباب أمنية وتشغيلية.</p>
+  </section>
+
+  <section class="card">
+    <h2>الإعلانات</h2>
+    <p>الموقع مقدم على برنامج إعلانات جوجل (AdSense). لما الإعلانات تشتغل، جوجل وشركاؤها هيستخدموا كوكيز ومعرّفات لعرض إعلانات مناسبة لزياراتك السابقة، وممكن يعرضوا إعلانات مخصصة. تقدر توقف الإعلانات المخصصة من <a class="inline" href="https://adssettings.google.com/" target="_blank" rel="noopener">إعدادات إعلانات جوجل</a>، وتقرأ تفاصيل أكتر في <a class="inline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">صفحة جوجل عن استخدام البيانات</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>الروابط الخارجية</h2>
+    <p>فيه لينكات لمصادر الحديث والقرآن (sunnah.com و quran.com) عشان تراجع النص بنفسك. دي بتفتح لما تدوس عليها بس، وساعتها سياسة الموقع ده هي اللي بتحكم.</p>
+  </section>
+
+  <section class="card">
+    <h2>أطفال</h2>
+    <p>الموقع مش موجه للأطفال تحت 13 سنة، ومش بنجمع بيانات عنهم.</p>
+  </section>
+
+  <section class="card">
+    <h2>تغييرات</h2>
+    <p>لو السياسة اتغيرت، هنحدّث التاريخ اللي فوق.</p>
+  </section>
+
+  <section class="card">
+    <h2>تواصل</h2>
+    <p>لأي سؤال عن الخصوصية، اكتب على <a class="inline" href="mailto:tk9224837@gmail.com">tk9224837@gmail.com</a>.</p>
+  </section>
+
+  <footer>
+    <a href="./index.html">ارجع لسكينة</a>
+  </footer>
+
+</main>
+
+</body>
+</html>

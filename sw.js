@@ -1,8 +1,9 @@
 /* سكينة | SAKINAH — service worker (offline app shell) */
-const CACHE = 'sakinah-v2';
+const CACHE = 'sakinah-v3';
 const ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './manifest.webmanifest',
   './assets/css/app.css',
   './assets/js/data.js',
