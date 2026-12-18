@@ -1,0 +1,25 @@
+{
+  "name": "سكينة | SAKINAH",
+  "short_name": "سكينة",
+  "description": "رفيقك اليومي للذكر: أذكار الصباح والمساء وبعد الصلاة والنوم، المسبحة، سور قصيرة، وتقدمك اليومي. يعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/sakinah/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f6f3ea",
+  "theme_color": "#0f2f27",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المسبحة", "short_name": "المسبحة", "url": "./index.html#/tasbeeh", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "أذكار الصباح", "short_name": "الصباح", "url": "./index.html#/adhkar/morning", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

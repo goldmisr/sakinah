@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكينة | SAKINAH</title>
+<meta name="description" content="سكينة — رفيقك اليومي للذكر: أذكار الصباح والمساء، المسبحة، القرآن، وتقدمك اليومي. يعمل بدون إنترنت.">
+<meta name="theme-color" content="#0f2f27" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1a16" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سكينة">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <button class="brand" data-nav="home" aria-label="الرئيسية">
+      <span class="brand-mark" aria-hidden="true">۞</span>
+      <span class="brand-text">سَكِينَة<small>SAKINAH</small></span>
+    </button>
+    <div class="topbar-meta">
+      <span id="hijriDate" class="topbar-date"></span>
+      <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع الليلي" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="views">
+
+    <!-- ================= الرئيسية ================= -->
+    <section class="view" id="view-home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">رحلتك اليومية نحو الطمأنينة</span>
+          <h1 id="home-title">السلام عليكم</h1>
+          <p id="heroLine">ابدأ يومك بذكر الله، واجعل قلبك مطمئنًا.</p>
+        </div>
+        <div class="hero-ornament" aria-hidden="true">۞</div>
+      </div>
+
+      <div class="salawat-banner" id="salawatBanner" hidden>
+        <div class="salawat-text">
+          <strong>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</strong>
+          <small id="salawatHint">تذكير لطيف كل 5 دقائق</small>
+        </div>
+        <div class="salawat-actions">
+          <button class="chip-btn" id="salawatNow">صلِّ الآن</button>
+          <button class="chip-btn ghost" id="salawatStop">إيقاف</button>
+        </div>
+      </div>
+
+      <article class="card verse-card" aria-live="polite">
+        <div class="card-label"><span>✦</span> آية اليوم</div>
+        <p class="verse-text" id="dailyVerse"></p>
+        <div class="card-foot">
+          <span class="source" id="verseSource"></span>
+          <div class="foot-actions">
+            <button class="chip-btn" id="nextVerse">الآية التالية</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-head">
+        <h2>مساحتك اليومية</h2>
+        <span class="muted">ابدأ الآن</span>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-nav="adhkar" data-tab="morning">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4" fill="currentColor"/><path d="M12 3v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1M2 14h2M20 14h2M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <b>أذكار الصباح</b>
+          <small id="qMorning">ابدأ يومك بالذكر</small>
+        </button>
+        <button class="quick-card" data-nav="adhkar" data-tab="evening">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/></svg></span>
+          <b>أذكار المساء</b>
+          <small id="qEvening">اختم يومك بالذكر</small>
+        </button>
+        <button class="quick-card" data-nav="tasbeeh">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><circle cx="18" cy="9.5" r="2.2" fill="currentColor"/><circle cx="18" cy="16" r="2.2" fill="currentColor"/><circle cx="12" cy="19.5" r="2.2" fill="currentColor"/><circle cx="6" cy="16" r="2.2" fill="currentColor"/><circle cx="6" cy="9.5" r="2.2" fill="currentColor"/></svg></span>
+          <b>المسبحة</b>
+          <small id="qTasbeeh">سبّح واذكر الله</small>
+        </button>
+        <button class="quick-card" data-nav="quran">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5 7.8 4.4 4.5 4.4v13.2c3.3 0 5.7.6 7.5 2.1 1.8-1.5 4.2-2.1 7.5-2.1V4.4c-3.3 0-5.7.6-7.5 2.1z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.5v13.2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <b>القرآن</b>
+          <small>سور قصيرة للتدبر</small>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>إنجازك اليوم</h2>
+        <button class="text-btn" data-nav="progress">التفاصيل</button>
+      </div>
+
+      <article class="card progress-card">
+        <div class="progress-top">
+          <div>
+            <b>رحلتك مع الطاعة</b>
+            <p class="muted" id="progressCaption">كل خطوة صغيرة لها قيمة</p>
+          </div>
+          <div class="ring" id="homeRing" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18"></circle><circle class="ring-fg" id="homeRingFg" cx="22" cy="22" r="18"></circle></svg>
+            <span id="homePercent">0٪</span>
+          </div>
+        </div>
+        <div class="bar"><i id="homeBar"></i></div>
+        <div class="progress-stats">
+          <span id="homeDone">0 مكتمل</span>
+          <span id="homeLeft">0 متبقٍ</span>
+        </div>
+      </article>
+
+      <article class="card hadith-card" aria-live="polite">
+        <div class="card-label gold">✦ حديث اليوم</div>
+        <p class="hadith-text" id="dailyHadith"></p>
+        <div class="card-foot">
+          <span class="source light" id="hadithSource"></span>
+          <button class="chip-btn on-dark" id="nextHadith">حديث آخر</button>
+        </div>
+      </article>
+
+      <!-- AD SLOT (home) — empty on purpose. See assets/js/app.js: renderAdSlots() -->
+      <div class="ad-slot" data-ad-slot="home-banner" aria-hidden="true" hidden>
+        <span>مساحة إعلان</span>
+      </div>
+    </section>
+
+    <!-- ================= الأذكار ================= -->
+    <section class="view" id="view-adhkar" aria-labelledby="adhkar-title">
+      <div class="page-head">
+        <span class="eyebrow">وردك اليومي</span>
+        <h1 id="adhkar-title">الأذكار</h1>
+        <p class="muted">اذكر الله بقلب حاضر، وتابع ما أكملته اليوم.</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2z" fill="currentColor"/></svg>
+        <input id="adhkarSearch" type="search" placeholder="ابحث في الأذكار…" aria-label="بحث في الأذكار" autocomplete="off">
+        <button id="searchClear" class="search-clear" hidden aria-label="مسح البحث">×</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="أقسام الأذكار">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="morning">الصباح</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="evening">المساء</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="prayer">بعد الصلاة</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="sleep">النوم</button>
+        <button class="tab" role="tab" data-tab="favourites"><span class="tab-star">★</span>المفضلة</button>
+      </div>
+
+      <div class="list-head">
+        <span id="adhkarCount" class="muted"></span>
+        <button class="text-btn" id="markAll">تعليم الكل كمنتهٍ</button>
+      </div>
+
+      <div id="adhkarList" class="adhkar-list"></div>
+
+      <!-- AD SLOT (adhkar) — empty on purpose. See assets/js/app.js: renderAdSlots() -->
+      <div class="ad-slot" data-ad-slot="adhkar-banner" aria-hidden="true" hidden>
+        <span>مساحة إعلان</span>
+      </div>
+    </section>
+
+    <!-- ================= المسبحة ================= -->
+    <section class="view" id="view-tasbeeh" aria-labelledby="tasbeeh-title">
+      <div class="page-head">
+        <span class="eyebrow">مساحة الذكر</span>
+        <h1 id="tasbeeh-title">المسبحة</h1>
+        <p class="muted">اضغط الدائرة لكل تسبيحة، ويُحفظ عدّك تلقائيًا.</p>
+      </div>
+
+      <div class="dhikr-chips" id="dhikrChips" role="tablist" aria-label="اختيار الذكر"></div>
+
+      <div class="tasbeeh-stage">
+        <button id="tasbeehTap" class="tasbeeh-btn" aria-label="عدّ تسبيحة">
+          <span class="tasbeeh-glow" aria-hidden="true"></span>
+          <span class="tasbeeh-dhikr" id="tasbeehLabel"></span>
+          <span class="tasbeeh-count" id="tasbeehCount">0</span>
+          <span class="tasbeeh-sub" id="tasbeehGoalText">من 33</span>
+        </button>
+        <div class="bar tasbeeh-bar"><i id="tasbeehBar"></i></div>
+      </div>
+
+      <div class="goal-row">
+        <span class="muted">الهدف</span>
+        <div class="goal-chips" id="goalChips">
+          <button data-goal="33">33</button>
+          <button data-goal="100">100</button>
+          <button data-goal="500">500</button>
+          <button data-goal="1000">1000</button>
+        </div>
+        <button class="text-btn" id="tasbeehReset">تصفير</button>
+      </div>
+
+      <article class="card">
+        <div class="card-label"><span>◷</span> سجل اليوم</div>
+        <ul class="history" id="tasbeehHistory"></ul>
+        <div class="history-foot">
+          <span class="muted" id="tasbeehTotal"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= القرآن ================= -->
+    <section class="view" id="view-quran" aria-labelledby="quran-title">
+      <div class="page-head">
+        <span class="eyebrow">آيات وتدبر</span>
+        <h1 id="quran-title">القرآن الكريم</h1>
+        <p class="muted">سور قصيرة كاملة، للنص العثماني.</p>
+      </div>
+      <div id="surahList" class="surah-list"></div>
+    </section>
+
+    <!-- ================= تقدمي ================= -->
+    <section class="view" id="view-progress" aria-labelledby="progress-title">
+      <div class="page-head">
+        <span class="eyebrow">حصاد اليوم</span>
+        <h1 id="progress-title">تقدمي</h1>
+        <p class="muted" id="progressDate"></p>
+      </div>
+
+      <article class="card summary-card">
+        <div class="ring big" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18"></circle><circle class="ring-fg" id="pageRingFg" cx="22" cy="22" r="18"></circle></svg>
+          <span id="pagePercent">0٪</span>
+        </div>
+        <div class="summary-text">
+          <b id="summaryTitle">لنبدأ</b>
+          <p class="muted" id="summaryLine"></p>
+        </div>
+      </article>
+
+      <div class="section-head"><h2>أقسام اليوم</h2></div>
+      <div id="sectionBars" class="section-bars"></div>
+
+      <div class="section-head"><h2>التذكير</h2></div>
+      <article class="card">
+        <div class="setting-row">
+          <div>
+            <b>تذكير الصلاة على النبي</b>
+            <p class="muted">تنبيه داخل التطبيق أثناء فتحه فقط، بلا إشعارات خلفية.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="salawatToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>كل</span>
+          <select id="salawatEvery" class="select">
+            <option value="1">دقيقة</option>
+            <option value="5" selected>5 دقائق</option>
+            <option value="10">10 دقائق</option>
+            <option value="15">15 دقيقة</option>
+            <option value="30">30 دقيقة</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <b>الوضع الليلي</b>
+            <p class="muted">يُحفظ اختيارك على هذا الجهاز.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="darkToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button class="outline-btn full" id="resetDay">ابدأ يومًا جديدًا (تصفير تقدم اليوم)</button>
+      </article>
+
+      <div class="section-head"><h2>المصادر</h2></div>
+      <article class="card">
+        <ul class="sources" id="sourcesList"></ul>
+        <p class="muted small">كل نص في التطبيق مأخوذ من مصدر منشور، مع رقم الآية أو الحديث ودرجته.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="التنقل">
+    <button class="tab-item is-active" data-nav="home" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v11h6v-6h6v6h6V10z" fill="currentColor"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="tab-item" data-nav="adhkar" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v15l-8-4-8 4V5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>
+      <span>الأذكار</span>
+    </button>
+    <button class="tab-item" data-nav="tasbeeh" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.4" fill="currentColor"/><circle cx="18" cy="10" r="2.4" fill="currentColor"/><circle cx="18" cy="17" r="2.4" fill="currentColor"/><circle cx="12" cy="20" r="2.4" fill="currentColor"/><circle cx="6" cy="17" r="2.4" fill="currentColor"/><circle cx="6" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>المسبحة</span>
+    </button>
+    <button class="tab-item" data-nav="quran" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z" fill="currentColor"/></svg>
+      <span>القرآن</span>
+    </button>
+    <button class="tab-item" data-nav="progress" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-6H4zm6 0h4V5h-4zm6 0h4v-9h-4z" fill="currentColor"/></svg>
+      <span>تقدمي</span>
+    </button>
+  </nav>
+</div>
+
+<div id="reader" class="reader" hidden>
+  <div class="reader-bar">
+    <button id="readerClose" class="icon-btn dark" aria-label="إغلاق">×</button>
+    <span id="readerTitle"></span>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
