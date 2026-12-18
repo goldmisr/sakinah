@@ -15,6 +15,16 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4505462614439403" crossorigin="anonymous"></script>
+<script>
+  /* AdSense — نفس نمط موقع الذهب. مفيش رقم وحدة إعلانية = الأماكن مخفية تمامًا (ارتفاع صفر). */
+  window.__ADS = { client: 'ca-pub-4505462614439403', slots: { 'adhkar-bottom': '', 'tasbeeh-below': '' } };
+  (function () {
+    var has = Object.keys(window.__ADS.slots).some(function (k) { return window.__ADS.slots[k]; });
+    if (has) document.documentElement.className += ' ads-on';
+    if (/[?&]ads=debug/.test(location.search)) document.documentElement.className += ' ads-debug';
+  })();
+</script>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
@@ -128,10 +138,6 @@
         </div>
       </article>
 
-      <!-- AD SLOT (home) — empty on purpose. See assets/js/app.js: renderAdSlots() -->
-      <div class="ad-slot" data-ad-slot="home-banner" aria-hidden="true" hidden>
-        <span>مساحة إعلان</span>
-      </div>
     </section>
 
     <!-- ================= الأذكار ================= -->
@@ -163,9 +169,10 @@
 
       <div id="adhkarList" class="adhkar-list"></div>
 
-      <!-- AD SLOT (adhkar) — empty on purpose. See assets/js/app.js: renderAdSlots() -->
-      <div class="ad-slot" data-ad-slot="adhkar-banner" aria-hidden="true" hidden>
-        <span>مساحة إعلان</span>
+      <div class="ad-slot ad-a" data-ad-slot="adhkar-bottom" role="complementary" aria-label="مساحة إعلان أسفل قائمة الأذكار">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4505462614439403" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <span class="ad-slot-tag">مساحة إعلان</span>
+        <span class="ad-slot-size">320×100 · 970×90</span>
       </div>
     </section>
 
@@ -198,6 +205,12 @@
           <button data-goal="1000">1000</button>
         </div>
         <button class="text-btn" id="tasbeehReset">تصفير</button>
+      </div>
+
+      <div class="ad-slot ad-b" data-ad-slot="tasbeeh-below" role="complementary" aria-label="مساحة إعلان أسفل عدّاد المسبحة">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4505462614439403" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <span class="ad-slot-tag">مساحة إعلان</span>
+        <span class="ad-slot-size">300×250 · 728×90</span>
       </div>
 
       <article class="card">
@@ -321,5 +334,6 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ads.js"></script>
 </body>
 </html>

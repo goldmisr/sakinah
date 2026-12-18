@@ -617,18 +617,19 @@ html[dir="rtl"] .switch input:checked + .slider::before{transform:translateX(-20
 .sources b{font-size:13px;display:block}
 .sources a{color:var(--gold);font-size:11px;text-decoration:none;direction:ltr;display:inline-block}
 
-/* ---------- ad slot (empty on purpose) ---------- */
-.ad-slot{
-  margin:18px 0 6px;
-  min-height:100px;
-  display:grid;place-items:center;
-  border:1px dashed var(--line-2);
-  border-radius:14px;
-  background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(194,160,90,.045) 8px,rgba(194,160,90,.045) 16px);
-  color:var(--muted);
-  font-size:10.5px;letter-spacing:2px;
-  opacity:.55;
-}
+/* ---------- AdSense slots (hidden until a unit ID exists) ---------- */
+.ad-slot{display:none; position:relative; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; margin-top:18px; border-radius:var(--radius); overflow:hidden; color:var(--muted); text-align:center}
+.ad-slot ins{display:block; width:100%}
+.ad-slot-tag{font-size:11px; font-weight:700; letter-spacing:.04em}
+.ad-slot-size{font-size:10.5px; direction:ltr}
+.ads-on .ad-slot{display:block}
+.ads-on .ad-a{min-height:104px}
+.ads-on .ad-b{min-height:250px}
+.ad-slot.is-empty{display:none !important}
+.ads-debug .ad-slot{display:flex !important; min-height:104px; border:1px dashed var(--line-2);
+  background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(194,160,90,.06) 10px,rgba(194,160,90,.06) 20px)}
+.ads-debug .ad-b{min-height:250px}
 
 /* ---------- tabbar ---------- */
 .tabbar{

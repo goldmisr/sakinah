@@ -626,38 +626,6 @@
     });
   }
 
-  /* ---------------- ad slots (empty on purpose) ----------------
-     Two slots exist: [data-ad-slot="home-banner"] and
-     [data-ad-slot="adhkar-banner"]. They are 100px tall, full width,
-     and reserve their space so switching ads on does not shift layout.
-     Nothing is loaded today. To wire a route in later, set
-     window.SAKINAH_ADS.mode to 'adsense' or 'admob' and fill in the
-     branch below — no other file needs to change.
-  ------------------------------------------------------------- */
-  window.SAKINAH_ADS = window.SAKINAH_ADS || { mode: 'none' };
-
-  function renderAdSlots() {
-    var slots = $$('.ad-slot');
-    slots.forEach(function (slot) {
-      slot.innerHTML = '';
-      slot.dataset.mode = window.SAKINAH_ADS.mode;
-      if (window.SAKINAH_ADS.mode === 'none') {
-        var ph = el('span', '', 'مساحة إعلان');
-        slot.appendChild(ph);
-        return;
-      }
-      if (window.SAKINAH_ADS.mode === 'adsense') {
-        // web ads: insert the <ins class="adsbygoogle"> unit here once the
-        // domain is approved; e.g. AdSense responsive unit per slot id.
-        return;
-      }
-      if (window.SAKINAH_ADS.mode === 'admob') {
-        // in-app ads: native bridge only exists in a store build.
-        return;
-      }
-    });
-  }
-
   /* ---------------- router ---------------- */
   var VIEWS = ['home', 'adhkar', 'tasbeeh', 'quran', 'progress'];
 
@@ -810,7 +778,6 @@
     renderSurahs();
     renderSources();
     refreshProgress();
-    renderAdSlots();
     bind();
     startSalawat();
 

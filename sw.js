@@ -1,5 +1,5 @@
 /* سكينة | SAKINAH — service worker (offline app shell) */
-const CACHE = 'sakinah-v1';
+const CACHE = 'sakinah-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './assets/css/app.css',
   './assets/js/data.js',
   './assets/js/app.js',
+  './assets/js/ads.js',
+  './ads.txt',
   './assets/fonts/cairo-arabic-400.woff2',
   './assets/fonts/cairo-latin-400.woff2',
   './assets/fonts/amiri-arabic-400.woff2',
